@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Almdrasa-Notes</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <!-- Mobile Topbar -->
+    <header class="mobile-topbar">
+      <button id="mobile-menu-btn" class="icon-btn"><i class="fa-solid fa-bars"></i></button>
+      <div class="logo">Almdrasa-Notes</div>
+      <button id="mobile-search-btn" class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </header>
+
+    <div class="app-container">
+      <!-- Overlay -->
+      <div id="mobile-overlay" class="mobile-overlay"></div>
+
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <a href="#" class="logo">Almdrasa-Notes</a>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Search">
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-nav="home">Notes</button>
+          <button class="nav-item" data-nav="add">Add Note</button>
+        </nav>
+      </aside>
+
+      <!-- Main Area -->
+      <main class="main-area">
+        
+        <!-- Notes List -->
+        <section id="notes-list-panel" class="notes-list-panel">
+          <div id="pinned-section">
+            <div class="list-section-title">PINNED</div>
+            <div id="pinned-list"></div>
+          </div>
+          
+          <div id="standard-section">
+            <div class="list-section-divider"></div>
+            <div class="list-section-title">Notes</div>
+            <div id="standard-list"></div>
+          </div>
+        </section>
+
+        <!-- Single Note Content -->
+        <section id="note-content-panel" class="note-content-panel">
+          <button id="collapse-list-btn" class="collapse-btn"><i class="fa-solid fa-chevron-left"></i></button>
+          <div id="empty-content-state" style="display: none; text-align: center; color: var(--text-muted); margin-top: 50px;">
+            Select a note to view
+          </div>
+          <div id="active-note-content">
+            <h1 class="content-title" id="content-title"></h1>
+            <div class="content-meta" id="content-meta"></div>
+            <div class="content-body" id="content-body"></div>
+          </div>
+          <button id="fab-add-note" class="fab-btn"><i class="fa-solid fa-plus"></i></button>
+        </section>
+
+        <!-- Add Note Form -->
+        <section id="add-note-panel" class="add-note-panel hidden">
+          <h2>Add Note</h2>
+          <form id="add-note-form">
+            <div class="form-group">
+              <label for="input-title">Title*</label>
+              <input type="text" id="input-title" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="input-author">Author*</label>
+              <input type="text" id="input-author" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="input-content">Your Note*</label>
+              <textarea id="input-content" class="form-input" required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="btn-add-note" class="btn-primary">Add Note</button>
+              <button type="button" id="btn-add-pinned" class="btn-primary">Add pinned note</button>
+            </div>
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
