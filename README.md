@@ -28,6 +28,12 @@ npm run dev
 npm run build
 ```
 
+## Deployment
+
+This repository is configured to automatically deploy to GitHub Pages on every push to `main` using GitHub Actions.
+Make sure GitHub Pages is enabled in repository settings (**Settings** > **Pages** > **Build and deployment Source**: *GitHub Actions*).
+
+
 ## Structure
 - `main.js`: Main entry point / controller.
 - `src/js/store.js`: Local storage and state management.
